@@ -51,14 +51,26 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
 
   useEffect(() => {
     if (product) {
-      document.title = `${product.name} · Specifications, Pharmacology & Clinical Guidelines · Jadon Pharmaceuticals`;
+      document.title = `${product.name} · Specifications, Pharmacology & Clinical Guidelines · RS Pharma`;
     } else {
-      document.title = 'Product Not Found · Jadon Pharmaceuticals';
+      document.title = 'Product Not Found · RS Pharma';
     }
     window.scrollTo(0, 0);
   }, [product]);
 
-  const handleShare = () => {
+  const handleShare = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: `${product?.name || 'Formulation'} · RS Pharma`,
+          text: `Review technical specifications and formulary guidelines for ${product?.name}`,
+          url: window.location.href,
+        });
+        return;
+      } catch (err) {
+        // User cancelled or share failed, fallback to clipboard
+      }
+    }
     if (navigator.clipboard) {
       navigator.clipboard.writeText(window.location.href);
       setCopiedLink(true);
@@ -103,7 +115,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
     product.category.toLowerCase().includes('antifungal');
 
   return (
-    <div className="flex-1 bg-[#FBFAF6] text-[#082F49]">
+    <div className="flex-1 bg-[#FBFAF6] text-[#082F49] pb-16 sm:pb-0">
       {/* 1. Breadcrumb & Status Header */}
       <section className="bg-gradient-to-b from-[#F0F9FF] to-[#FBFAF6] border-b border-[#BAE6FD]/60 pt-6 pb-8">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
@@ -222,21 +234,21 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
               </div>
 
               {/* Quick Jump Links to Clinical Sections */}
-              <div className="mt-4 bg-[#F0F9FF] border border-[#BAE6FD] rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs font-mono-ui">
-                <span className="text-[#0369A1] font-semibold flex items-center gap-1">
+              <div className="mt-4 bg-[#F0F9FF] border border-[#BAE6FD] rounded-xl p-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs font-mono-ui">
+                <span className="text-[#0369A1] font-semibold flex items-center gap-1 shrink-0">
                   <Stethoscope className="w-3.5 h-3.5 text-[#0284C7]" />
                   Clinical Navigation:
                 </span>
-                <div className="flex items-center gap-3">
-                  <a href="#clinical-indications" className="text-[#0284C7] hover:underline font-medium">
+                <div className="flex items-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar w-full sm:w-auto py-0.5">
+                  <a href="#clinical-indications" className="text-[#0284C7] hover:underline font-medium whitespace-nowrap px-1 py-0.5">
                     Indications ↓
                   </a>
                   <span className="text-[#BAE6FD]">|</span>
-                  <a href="#pharmacological-action" className="text-[#0284C7] hover:underline font-medium">
+                  <a href="#pharmacological-action" className="text-[#0284C7] hover:underline font-medium whitespace-nowrap px-1 py-0.5">
                     Pharmacology ↓
                   </a>
                   <span className="text-[#BAE6FD]">|</span>
-                  <a href="#clinical-guidelines" className="text-[#0284C7] hover:underline font-medium">
+                  <a href="#clinical-guidelines" className="text-[#0284C7] hover:underline font-medium whitespace-nowrap px-1 py-0.5">
                     Guidelines ↓
                   </a>
                 </div>
@@ -295,11 +307,11 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
                 </div>
 
                 {/* Direct Action Triggers */}
-                <div className="pt-5 flex flex-wrap items-center gap-3">
+                <div className="pt-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                   <button
                     type="button"
                     onClick={() => onOpenQuoteModal && onOpenQuoteModal(product.name)}
-                    className="inline-flex items-center gap-2 bg-[#0284C7] hover:bg-[#0369A1] text-white font-semibold text-sm px-6 py-3.5 rounded-xl transition-all cursor-pointer shadow-md font-mono-ui"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#0284C7] hover:bg-[#0369A1] text-white font-semibold text-sm px-6 py-3.5 min-h-[46px] rounded-xl transition-all cursor-pointer shadow-md font-mono-ui"
                   >
                     <span>Request Wholesale Quotation</span>
                     <ArrowRight className="w-4 h-4" />
@@ -309,7 +321,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
                     <button
                       type="button"
                       onClick={onOpenMeetingModal}
-                      className="inline-flex items-center gap-2 bg-white hover:bg-[#F0F9FF] text-[#0369A1] border border-[#BAE6FD] font-semibold text-sm px-5 py-3.5 rounded-xl transition-all cursor-pointer font-mono-ui shadow-2xs"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-[#F0F9FF] text-[#0369A1] border border-[#BAE6FD] font-semibold text-sm px-5 py-3.5 min-h-[46px] rounded-xl transition-all cursor-pointer font-mono-ui shadow-2xs"
                     >
                       <span>Book Formulary Meeting</span>
                     </button>
@@ -319,7 +331,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
 
               {/* Formulation Specifications Grid Table */}
               <div className="bg-white border border-[#BAE6FD] rounded-2xl overflow-hidden shadow-xs">
-                <div className="bg-[#F8FAFC] border-b border-[#BAE6FD] px-5 py-3 flex items-center justify-between">
+                <div className="bg-[#F8FAFC] border-b border-[#BAE6FD] px-4 sm:px-5 py-3 flex items-center justify-between">
                   <h2 className="font-editorial text-base font-bold text-[#082F49]">
                     Technical &amp; Packaging Specifications
                   </h2>
@@ -330,53 +342,53 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
 
                 <div className="divide-y divide-[#BAE6FD]/50 text-xs sm:text-sm">
                   {product.strength && (
-                    <div className="grid grid-cols-3 sm:grid-cols-4 px-5 py-3.5">
-                      <span className="font-mono-ui text-[#64748B] text-xs">Strength</span>
-                      <span className="col-span-2 sm:col-span-3 font-semibold text-[#082F49]">
+                    <div className="flex flex-col sm:grid sm:grid-cols-4 px-4 sm:px-5 py-3 sm:py-3.5 gap-1 sm:gap-0">
+                      <span className="font-mono-ui text-[#64748B] text-xs sm:col-span-1">Strength</span>
+                      <span className="sm:col-span-3 font-semibold text-[#082F49]">
                         {product.strength}
                       </span>
                     </div>
                   )}
 
                   {product.dosageForm && (
-                    <div className="grid grid-cols-3 sm:grid-cols-4 px-5 py-3.5 bg-[#FAFBFD]">
-                      <span className="font-mono-ui text-[#64748B] text-xs">Dosage Form</span>
-                      <span className="col-span-2 sm:col-span-3 font-semibold text-[#082F49]">
+                    <div className="flex flex-col sm:grid sm:grid-cols-4 px-4 sm:px-5 py-3 sm:py-3.5 gap-1 sm:gap-0 bg-[#FAFBFD]">
+                      <span className="font-mono-ui text-[#64748B] text-xs sm:col-span-1">Dosage Form</span>
+                      <span className="sm:col-span-3 font-semibold text-[#082F49]">
                         {product.dosageForm}
                       </span>
                     </div>
                   )}
 
                   {product.packaging && (
-                    <div className="grid grid-cols-3 sm:grid-cols-4 px-5 py-3.5">
-                      <span className="font-mono-ui text-[#64748B] text-xs">Packaging</span>
-                      <span className="col-span-2 sm:col-span-3 font-semibold text-[#082F49]">
+                    <div className="flex flex-col sm:grid sm:grid-cols-4 px-4 sm:px-5 py-3 sm:py-3.5 gap-1 sm:gap-0">
+                      <span className="font-mono-ui text-[#64748B] text-xs sm:col-span-1">Packaging</span>
+                      <span className="sm:col-span-3 font-semibold text-[#082F49]">
                         {product.packaging}
                       </span>
                     </div>
                   )}
 
                   {product.routeOfAdministration && (
-                    <div className="grid grid-cols-3 sm:grid-cols-4 px-5 py-3.5 bg-[#FAFBFD]">
-                      <span className="font-mono-ui text-[#64748B] text-xs">Administration Route</span>
-                      <span className="col-span-2 sm:col-span-3 font-semibold text-[#082F49]">
+                    <div className="flex flex-col sm:grid sm:grid-cols-4 px-4 sm:px-5 py-3 sm:py-3.5 gap-1 sm:gap-0 bg-[#FAFBFD]">
+                      <span className="font-mono-ui text-[#64748B] text-xs sm:col-span-1">Administration Route</span>
+                      <span className="sm:col-span-3 font-semibold text-[#082F49]">
                         {product.routeOfAdministration}
                       </span>
                     </div>
                   )}
 
                   {product.storageConditions && (
-                    <div className="grid grid-cols-3 sm:grid-cols-4 px-5 py-3.5">
-                      <span className="font-mono-ui text-[#64748B] text-xs">Storage Conditions</span>
-                      <span className="col-span-2 sm:col-span-3 text-[#334155] font-medium">
+                    <div className="flex flex-col sm:grid sm:grid-cols-4 px-4 sm:px-5 py-3 sm:py-3.5 gap-1 sm:gap-0">
+                      <span className="font-mono-ui text-[#64748B] text-xs sm:col-span-1">Storage Conditions</span>
+                      <span className="sm:col-span-3 text-[#334155] font-medium">
                         {product.storageConditions}
                       </span>
                     </div>
                   )}
 
-                  <div className="grid grid-cols-3 sm:grid-cols-4 px-5 py-3.5 bg-[#FAFBFD]">
-                    <span className="font-mono-ui text-[#64748B] text-xs">Origin</span>
-                    <span className="col-span-2 sm:col-span-3 font-semibold text-[#082F49]">
+                  <div className="flex flex-col sm:grid sm:grid-cols-4 px-4 sm:px-5 py-3 sm:py-3.5 gap-1 sm:gap-0 bg-[#FAFBFD]">
+                    <span className="font-mono-ui text-[#64748B] text-xs sm:col-span-1">Origin</span>
+                    <span className="sm:col-span-3 font-semibold text-[#082F49]">
                       {product.countryOfOrigin || 'India (CDSCO / GMP Certified)'}
                     </span>
                   </div>
@@ -1003,11 +1015,11 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
               We provide formal rate contracts, batch release certificates, and logistics schedules within 24 hours.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
               <button
                 type="button"
                 onClick={() => onOpenQuoteModal && onOpenQuoteModal(product.name)}
-                className="inline-flex items-center gap-2 bg-white text-[#0369A1] hover:bg-[#F0F9FF] font-semibold px-6 py-3.5 rounded-xl transition-all cursor-pointer shadow-md font-mono-ui text-sm"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-[#0369A1] hover:bg-[#F0F9FF] font-semibold px-6 py-3.5 min-h-[46px] rounded-xl transition-all cursor-pointer shadow-md font-mono-ui text-sm"
               >
                 <span>Request Wholesale Quotation</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1015,7 +1027,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
 
               <Link
                 to="/products"
-                className="inline-flex items-center gap-2 bg-[#0284C7]/40 hover:bg-[#0284C7]/60 text-white font-medium px-5 py-3.5 rounded-xl border border-white/30 transition-all cursor-pointer font-mono-ui text-sm"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#0284C7]/40 hover:bg-[#0284C7]/60 text-white font-medium px-5 py-3.5 min-h-[46px] rounded-xl border border-white/30 transition-all cursor-pointer font-mono-ui text-sm text-center"
               >
                 <span>Back to Catalog</span>
               </Link>
@@ -1023,6 +1035,26 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
           </div>
         </div>
       </section>
+
+      {/* 9. Mobile Floating Bottom Bar for Quick Quotation */}
+      <div className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#BAE6FD] px-4 py-2.5 shadow-lg flex items-center justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <span className="text-[10px] font-mono-ui text-[#0284C7] uppercase font-bold block truncate">
+            {product.name}
+          </span>
+          <span className="text-xs font-mono-ui text-[#082F49] font-bold">
+            {product.price ? `₹${product.price} B2B` : 'Tender Inquiries'}
+          </span>
+        </div>
+        <button
+          type="button"
+          onClick={() => onOpenQuoteModal && onOpenQuoteModal(product.name)}
+          className="bg-[#0284C7] hover:bg-[#0369A1] text-white font-mono-ui text-xs font-semibold px-4 py-2.5 rounded-xl transition-all cursor-pointer shadow-xs min-h-[42px] flex items-center gap-1.5 shrink-0"
+        >
+          <span>Quote</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </button>
+      </div>
     </div>
   );
 };

@@ -89,13 +89,13 @@ export const ProductCatalogSection: React.FC<ProductCatalogSectionProps> = ({
           </div>
 
           {/* Manufacturer Filter Chips */}
-          <div className="flex flex-wrap items-center gap-1.5 pt-1">
-            <span className="text-xs font-mono-ui text-[#64748B] mr-2">Manufacturer:</span>
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1 py-0.5">
+            <span className="text-xs font-mono-ui text-[#64748B] mr-2 shrink-0">Manufacturer:</span>
             {MANUFACTURER_DIVISIONS.map((mfg) => (
               <button
                 key={mfg}
                 onClick={() => setSelectedMfg(mfg)}
-                className={`text-xs px-3 py-1.5 rounded-lg font-mono-ui transition-all cursor-pointer ${
+                className={`text-xs px-3 py-1.5 rounded-lg font-mono-ui transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   selectedMfg === mfg
                     ? 'bg-[#0284C7] text-white font-semibold shadow-xs'
                     : 'bg-[#F0F9FF] text-[#0369A1] hover:bg-[#E0F2FE] border border-[#BAE6FD]/60'
@@ -107,13 +107,13 @@ export const ProductCatalogSection: React.FC<ProductCatalogSectionProps> = ({
           </div>
 
           {/* Therapeutic Category Chips */}
-          <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-[#BAE6FD]/50">
-            <span className="text-xs font-mono-ui text-[#64748B] mr-2">Therapeutic Area:</span>
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1 py-0.5 border-t border-[#BAE6FD]/50">
+            <span className="text-xs font-mono-ui text-[#64748B] mr-2 shrink-0">Therapeutic Area:</span>
             {THERAPEUTIC_CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCat(cat)}
-                className={`text-xs px-2.5 py-1 rounded-md font-mono-ui transition-all cursor-pointer ${
+                className={`text-xs px-2.5 py-1 rounded-md font-mono-ui transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   selectedCat === cat
                     ? 'bg-[#0369A1] text-white font-semibold'
                     : 'bg-white text-[#475569] hover:bg-[#F1F5F9] border border-slate-200'
@@ -205,7 +205,7 @@ export const ProductCatalogSection: React.FC<ProductCatalogSectionProps> = ({
                       e.stopPropagation();
                       onOpenQuoteModal(product.name);
                     }}
-                    className="bg-[#E0F2FE] hover:bg-[#0284C7] text-[#0284C7] hover:text-white px-2 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer"
+                    className="bg-[#E0F2FE] hover:bg-[#0284C7] text-[#0284C7] hover:text-white px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-semibold transition-colors cursor-pointer"
                   >
                     Quote
                   </button>
@@ -216,11 +216,11 @@ export const ProductCatalogSection: React.FC<ProductCatalogSectionProps> = ({
         </div>
 
         {/* Load More & Go to Products Page */}
-        <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 text-center">
+        <div className="mt-10 sm:mt-12 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 text-center">
           {visibleCount < filteredProducts.length && (
             <button
               onClick={() => setVisibleCount((prev) => prev + 15)}
-              className="inline-flex items-center gap-2 bg-white hover:bg-[#F0F9FF] text-[#0284C7] border border-[#BAE6FD] font-semibold text-sm px-6 py-2.5 rounded-xl transition-all cursor-pointer shadow-xs"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-[#F0F9FF] text-[#0284C7] border border-[#BAE6FD] font-semibold text-sm px-6 py-3 min-h-[44px] rounded-xl transition-all cursor-pointer shadow-xs"
             >
               <span>Load More Products ({filteredProducts.length - visibleCount} remaining)</span>
             </button>
@@ -228,7 +228,7 @@ export const ProductCatalogSection: React.FC<ProductCatalogSectionProps> = ({
 
           <Link
             to="/products"
-            className="inline-flex items-center gap-2 bg-[#0284C7] hover:bg-[#0369A1] text-white font-semibold text-sm px-7 py-2.5 rounded-xl transition-all cursor-pointer shadow-sm shadow-[#0284C7]/20"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#0284C7] hover:bg-[#0369A1] text-white font-semibold text-sm px-7 py-3 min-h-[44px] rounded-xl transition-all cursor-pointer shadow-sm shadow-[#0284C7]/20"
           >
             <span>View Dedicated Products Page</span>
             <ArrowRight className="w-4 h-4" />
