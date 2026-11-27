@@ -15,6 +15,7 @@ import {
   Building2,
   Tag,
   ArrowRight,
+  ChevronLeft,
   ChevronRight,
   Sparkles,
   AlertCircle,
@@ -25,6 +26,8 @@ import {
   RotateCcw,
   Check,
 } from 'lucide-react';
+
+const ITEMS_PER_PAGE = 24;
 
 interface ProductsProps {
   onOpenQuoteModal?: (productName?: string) => void;
@@ -43,6 +46,11 @@ export const Products: React.FC<ProductsProps> = ({
   const [sortBy, setSortBy] = useState<'name' | 'mfg' | 'category' | 'price-asc' | 'price-desc'>('name');
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [currentPage, setCurrentPage] = useState(1);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [search, selectedMfg, selectedCategory, selectedDosage, sortBy]);
 
   useEffect(() => {
     document.title = 'Pharmaceutical Products Catalog · RS Pharma India Private Limited';
@@ -108,19 +116,56 @@ export const Products: React.FC<ProductsProps> = ({
       if (sortBy === 'mfg') return (a.mfg || '').localeCompare(b.mfg || '');
       if (sortBy === 'category') return a.category.localeCompare(b.category);
       const getNumPrice = (p: typeof a) => {
-        if (typeof p.price === 'number') return p.price;
-        if (typeof p.price === 'string') {
-          const num = parseFloat(p.price.replace(/[^0-9.]/g, ''));
-          return isNaN(num) ? 0 : num;
+        const raw = p.price ?? p.mrp;
+        if (typeof raw === 'number') return raw;
+        if (typeof raw === 'string') {
+          const num = parseFloat(raw.replace(/[^0-9.]/g, ''));
+          return isNaN(num) ? null : num;
         }
-        return 0;
+        return null;
       };
 
-      if (sortBy === 'price-asc') return getNumPrice(a) - getNumPrice(b);
-      if (sortBy === 'price-desc') return getNumPrice(b) - getNumPrice(a);
+      if (sortBy === 'price-asc' || sortBy === 'price-desc') {
+        const pa = getNumPrice(a);
+        const pb = getNumPrice(b);
+        if (pa === null && pb === null) return a.name.localeCompare(b.name);
+        if (pa === null) return 1;
+        if (pb === null) return -1;
+        return sortBy === 'price-asc' ? pa - pb : pb - pa;
+      }
       return 0;
     });
   }, [search, selectedMfg, selectedCategory, selectedDosage, sortBy]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / ITEMS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * ITEMS_PER_PAGE;
+  const paginatedProducts = useMemo(
+    () => filteredProducts.slice(startIndex, startIndex + ITEMS_PER_PAGE),
+    [filteredProducts, startIndex]
+  );
+
+  const handlePageChange = (page: number) => {
+    const next = Math.max(1, Math.min(totalPages, page));
+    setCurrentPage(next);
+    window.scrollTo({ top: 320, behavior: 'smooth' });
+  };
+
+  const pageNumbers = useMemo(() => {
+    const pages: (number | 'ellipsis')[] = [];
+    if (totalPages <= 7) {
+      for (let i = 1; i <= totalPages; i++) pages.push(i);
+    } else {
+      pages.push(1);
+      if (safePage > 3) pages.push('ellipsis');
+      const start = Math.max(2, safePage - 1);
+      const end = Math.min(totalPages - 1, safePage + 1);
+      for (let i = start; i <= end; i++) pages.push(i);
+      if (safePage < totalPages - 2) pages.push('ellipsis');
+      pages.push(totalPages);
+    }
+    return pages;
+  }, [safePage, totalPages]);
 
   const handleQuoteClick = (prodName: string) => {
     if (onOpenQuoteModal) {
@@ -156,12 +201,13 @@ export const Products: React.FC<ProductsProps> = ({
 
             <p className="text-sm sm:text-base lg:text-lg text-[#334155] leading-relaxed mb-6">
               Direct authorized distribution lines from premier pharmaceutical manufacturers including{' '}
-              <strong className="text-[#0369A1] font-semibold">Senores Pharmaceuticals</strong>,{' '}
+              <strong className="text-[#0369A1] font-semibold">Mankind Pharma</strong>,{' '}
+              <strong className="text-[#0369A1] font-semibold">Novo Medi Sciences</strong>,{' '}
+              <strong className="text-[#0369A1] font-semibold">Dr. Reddy&apos;s Laboratories</strong>,{' '}
+              <strong className="text-[#0369A1] font-semibold">R&apos;Keon Life Sciences</strong>,{' '}
               <strong className="text-[#0369A1] font-semibold">Concord Biotech (INCA)</strong>,{' '}
-              <strong className="text-[#0369A1] font-semibold">Mankind Pharma (Saviour)</strong>,{' '}
-              <strong className="text-[#0369A1] font-semibold">Vitabionics Healthcare</strong>,{' '}
-              <strong className="text-[#0369A1] font-semibold">Biohelix Life Science</strong>, and{' '}
-              <strong className="text-[#0369A1] font-semibold">Aviral Pharmaceuticals</strong>.
+              <strong className="text-[#0369A1] font-semibold">Senores Pharmaceuticals</strong>, and{' '}
+              <strong className="text-[#0369A1] font-semibold">Hetero Healthcare</strong>.
               All batches are released with authentic manufacturer Certificates of Analysis (CoAs) and GST tax invoices.
             </p>
 
@@ -310,7 +356,7 @@ export const Products: React.FC<ProductsProps> = ({
           {/* Desktop Filter Rows: Dosage & Manufacturer (Hidden on small mobile to preserve vertical space, handled via Filter Drawer) */}
           <div className="hidden lg:block space-y-2 pt-2 border-t border-[#BAE6FD]/40">
             {/* Dosage Form Tabs */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-xs font-mono-ui">
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 text-xs font-mono-ui">
               <span className="text-[#64748B] mr-1 shrink-0 text-[11px]">Dosage Form:</span>
               {DOSAGE_FORMS.map((form) => (
                 <button
@@ -328,13 +374,13 @@ export const Products: React.FC<ProductsProps> = ({
             </div>
 
             {/* Manufacturer Chips */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-xs font-mono-ui">
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 text-xs font-mono-ui">
               <span className="text-[#64748B] mr-1 shrink-0 text-[11px]">Manufacturer:</span>
               {MANUFACTURER_DIVISIONS.map((mfg) => (
                 <button
                   key={mfg}
                   onClick={() => setSelectedMfg(mfg)}
-                  className={`px-2.5 py-1 rounded-md shrink-0 transition-all cursor-pointer text-xs ${
+                  className={`px-2.5 py-1 rounded-md shrink-0 transition-all cursor-pointer text-xs whitespace-nowrap ${
                     selectedMfg === mfg
                       ? 'bg-[#0369A1] text-white font-semibold'
                       : 'bg-white text-[#0369A1] hover:bg-[#E0F2FE] border border-[#BAE6FD]'
@@ -437,7 +483,7 @@ export const Products: React.FC<ProductsProps> = ({
           ) : viewMode === 'grid' ? (
             /* ================= GRID VIEW ================= */
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
-              {filteredProducts.map((product) => (
+              {paginatedProducts.map((product) => (
                 <div
                   key={product.id}
                   onClick={() => navigate(`/products/${product.id}`)}
@@ -554,7 +600,7 @@ export const Products: React.FC<ProductsProps> = ({
           ) : (
             /* ================= COMPACT LIST VIEW ================= */
             <div className="space-y-3">
-              {filteredProducts.map((product) => (
+              {paginatedProducts.map((product) => (
                 <div
                   key={product.id}
                   onClick={() => navigate(`/products/${product.id}`)}
@@ -628,6 +674,15 @@ export const Products: React.FC<ProductsProps> = ({
                             </span>
                           )}
                         </div>
+                      ) : product.mrp ? (
+                        <div>
+                          <span className="text-[#082F49] font-bold text-sm block">
+                            MRP ₹{product.mrp}
+                          </span>
+                          <span className="text-[#64748B] text-[10px] block">
+                            Institutional Rate
+                          </span>
+                        </div>
                       ) : (
                         <span className="text-xs text-[#0369A1] font-semibold">Tender Rate</span>
                       )}
@@ -651,6 +706,66 @@ export const Products: React.FC<ProductsProps> = ({
                   </div>
                 </div>
               ))}
+            </div>
+          )}
+
+          {/* Pagination Controls */}
+          {filteredProducts.length > ITEMS_PER_PAGE && (
+            <div className="mt-8 sm:mt-10 pt-6 border-t border-[#BAE6FD]/70 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <p className="text-xs font-mono-ui text-[#475569]">
+                Showing{' '}
+                <strong className="text-[#082F49]">
+                  {startIndex + 1}–{Math.min(startIndex + ITEMS_PER_PAGE, filteredProducts.length)}
+                </strong>{' '}
+                of <strong className="text-[#082F49]">{filteredProducts.length}</strong> formulations
+              </p>
+
+              <nav aria-label="Catalog pagination" className="flex items-center gap-1.5 flex-wrap justify-center">
+                <button
+                  type="button"
+                  onClick={() => handlePageChange(safePage - 1)}
+                  disabled={safePage === 1}
+                  className="inline-flex items-center gap-1 px-3 py-2 min-h-[40px] rounded-xl border border-[#BAE6FD] bg-white text-xs font-mono-ui font-semibold text-[#0369A1] hover:bg-[#F0F9FF] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-3.5 h-3.5" />
+                  <span>Prev</span>
+                </button>
+
+                {pageNumbers.map((item, idx) =>
+                  item === 'ellipsis' ? (
+                    <span
+                      key={`ellipsis-${idx}`}
+                      className="px-2 text-xs font-mono-ui text-[#64748B] select-none"
+                    >
+                      …
+                    </span>
+                  ) : (
+                    <button
+                      key={item}
+                      type="button"
+                      onClick={() => handlePageChange(item)}
+                      aria-current={safePage === item ? 'page' : undefined}
+                      className={`min-w-[38px] min-h-[40px] px-2.5 py-2 rounded-xl text-xs font-mono-ui font-semibold transition-all cursor-pointer ${
+                        safePage === item
+                          ? 'bg-[#0284C7] text-white shadow-xs'
+                          : 'bg-white text-[#334155] border border-[#BAE6FD]/80 hover:bg-[#F0F9FF] hover:text-[#0284C7]'
+                      }`}
+                    >
+                      {item}
+                    </button>
+                  )
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => handlePageChange(safePage + 1)}
+                  disabled={safePage === totalPages}
+                  className="inline-flex items-center gap-1 px-3 py-2 min-h-[40px] rounded-xl border border-[#BAE6FD] bg-white text-xs font-mono-ui font-semibold text-[#0369A1] hover:bg-[#F0F9FF] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                >
+                  <span>Next</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              </nav>
             </div>
           )}
         </div>

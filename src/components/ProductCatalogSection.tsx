@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { PRODUCT_LIST, MANUFACTURER_DIVISIONS, THERAPEUTIC_CATEGORIES } from '../data/mockData';
 import { ArrowRight, Search, ShieldCheck, Tag, Package, Building2, FileCheck2, Filter } from 'lucide-react';
@@ -17,6 +17,10 @@ export const ProductCatalogSection: React.FC<ProductCatalogSectionProps> = ({
   const [selectedMfg, setSelectedMfg] = useState('All Manufacturers');
   const [selectedCat, setSelectedCat] = useState('All Categories');
   const [visibleCount, setVisibleCount] = useState(15);
+
+  useEffect(() => {
+    setVisibleCount(15);
+  }, [search, selectedMfg, selectedCat]);
 
   const filteredProducts = useMemo(() => {
     return PRODUCT_LIST.filter((p) => {
@@ -55,13 +59,14 @@ export const ProductCatalogSection: React.FC<ProductCatalogSectionProps> = ({
             Hospital-Grade &amp; Critical-Care Portfolio.
           </h2>
           <p className="text-[#475569] text-base sm:text-lg leading-relaxed">
-            Supplying intensive care units, oncology departments, and hospital pharmacies nationwide with authorized lines from premier pharmaceutical manufacturers including{' '}
-            <strong className="text-[#0369A1] font-semibold">Senores Pharmaceuticals</strong>,{' '}
+            Supplying intensive care units, specialty clinics, and hospital pharmacies nationwide with authorized lines from premier pharmaceutical manufacturers including{' '}
+            <strong className="text-[#0369A1] font-semibold">Mankind Pharma</strong>,{' '}
+            <strong className="text-[#0369A1] font-semibold">Novo Medi Sciences</strong>,{' '}
+            <strong className="text-[#0369A1] font-semibold">Dr. Reddy&apos;s Laboratories</strong>,{' '}
+            <strong className="text-[#0369A1] font-semibold">R&apos;Keon Life Sciences</strong>,{' '}
             <strong className="text-[#0369A1] font-semibold">Concord Biotech (INCA)</strong>,{' '}
-            <strong className="text-[#0369A1] font-semibold">Mankind Pharma (Saviour)</strong>,{' '}
-            <strong className="text-[#0369A1] font-semibold">Vitabionics Healthcare</strong>,{' '}
-            <strong className="text-[#0369A1] font-semibold">Biohelix Life Science</strong>, and{' '}
-            <strong className="text-[#0369A1] font-semibold">Aviral Pharmaceuticals</strong>.
+            <strong className="text-[#0369A1] font-semibold">Senores Pharmaceuticals</strong>, and{' '}
+            <strong className="text-[#0369A1] font-semibold">Hetero Healthcare</strong>.
             Every delivery includes authentic batch Certificates of Analysis (CoAs) and GST tax invoices.
           </p>
         </div>

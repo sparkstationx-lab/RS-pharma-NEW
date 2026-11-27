@@ -1,36 +1,57 @@
 import { ProductItem } from '../types';
+import { IMPORTED_PHARMA_PRODUCTS } from './importedProducts';
 
 export const MANUFACTURER_DIVISIONS = [
   'All Manufacturers',
-  'Senores Pharmaceuticals',
-  'Concord Biotech (INCA)',
+  'Mankind Pharma (Prime)',
   'Mankind Pharma (Saviour)',
+  'Novo Medi Sciences',
+  "Dr. Reddy's (First)",
+  "R'Keon Life Sciences",
+  'Concord Biotech (INCA)',
+  'Senores Pharmaceuticals',
   'Vitabionics Healthcare',
   'Biohelix Life Science',
-  'Aviral Pharmaceuticals',
+  'Hetero Healthcare (Onco)',
+  'Xanchem Healthcare',
   'Mscians Nutrition',
+  'Aviral Pharmaceuticals',
   'R S Pharma',
+  'Abbott Healthcare',
+  'Cipla Limited',
+  'Jodas Expoim (Oncoprism)',
+  'Cadila Pharmaceuticals',
+  'Cytobiologics',
+  'Eli Lilly',
 ];
 
 export const THERAPEUTIC_CATEGORIES = [
   'All Categories',
-  'Critical Care & Injectables',
   'Antibiotics & Anti-Infectives',
+  'Ophthalmic & ENT',
+  'Cardiovascular & Renal',
+  'Analgesics & Anti-Inflammatory',
+  'Gastroenterology & PPIs',
+  'Critical Care & Injectables',
+  'Nutrition & Joint Care',
+  'Respiratory & Allergy',
+  'Anesthesia & Emergency',
+  'Diabetes & Endocrinology',
+  'Dermatology & Topical',
+  'Neurology & CNS',
   'Antifungals & Antivirals',
   'Plasma & Blood Derivatives',
-  'Anesthesia & Emergency',
-  'Gastroenterology & PPIs',
-  'Cardiovascular & Renal',
-  'Nutrition & Joint Care',
-  'Analgesics & Anti-Inflammatory',
+  'Oncology & Specialty',
 ];
 
 export const DOSAGE_FORMS = [
   'All Forms',
-  'Injectables & Infusions',
   'Tablets & Capsules',
+  'Injectables & Infusions',
   'Oral Liquids & Sachets',
+  'Ophthalmic & ENT',
   'Topical & Ointments',
+  'Respules & Sprays',
 ];
 
 export const PHARMA_PRODUCTS: ProductItem[] = [
@@ -202,7 +223,7 @@ export const PHARMA_PRODUCTS: ProductItem[] = [
     code: 'VITA-THIO-GEL',
     name: 'THIONICS GEL 30GM',
     description: 'Diclofenac Diethylamine 1.16% w/w, Thiocolchicoside 0.125% w/w, Linseed Oil 3%, Methyl Salicylate 10% & Menthol 5% Topical Gel.',
-    category: 'Topical & Ointments',
+    category: 'Dermatology & Topical',
     dosageForm: 'Topical & Ointments',
     strength: '1.16% / 0.125% / 3% / 10% / 5%',
     packaging: '30g Tube',
@@ -1601,7 +1622,7 @@ export const PHARMA_PRODUCTS: ProductItem[] = [
     code: 'MSC-KENO-OIL',
     name: 'KENOGESIC OIL 50ML',
     description: 'Herbal pain-relieving liniment containing Gandhpura Oil, Kapur Oil, Tarpin Oil, Arand Oil, Nirgundi Oil, Nilgiri Oil, Pudina Oil & Shallaki.',
-    category: 'Topical & Ointments',
+    category: 'Dermatology & Topical',
     dosageForm: 'Topical & Ointments',
     strength: 'Multi-Herb Active Extract Liniment',
     packaging: '50ml Bottle',
@@ -1664,6 +1685,11 @@ export const PHARMA_PRODUCTS: ProductItem[] = [
     countryOfOrigin: 'India',
     image: 'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?w=500&auto=format&fit=crop&q=80',
   },
+
+  // ==========================================
+  // IMPORTED FINISHED PHARMACEUTICALS CATALOG
+  // ==========================================
+  ...IMPORTED_PHARMA_PRODUCTS,
 ];
 
 /**
@@ -1671,7 +1697,7 @@ export const PHARMA_PRODUCTS: ProductItem[] = [
  * administration routes, storage specifications, and regulatory details.
  */
 export function enrichProduct(product: ProductItem): ProductItem {
-  const name = product.name.toUpperCase();
+  const name = (product.name + ' ' + product.description).toUpperCase();
   const desc = product.description.toLowerCase();
   const cat = product.category.toLowerCase();
   const form = product.dosageForm || 'Injectables & Infusions';
@@ -2663,7 +2689,388 @@ export function enrichProduct(product: ProductItem): ProductItem {
     monitoringParameters = ['Serum 25-hydroxyvitamin D [25(OH)D] at baseline and at 3 to 6 months (target >30 ng/mL)', 'Serum total and ionized calcium levels (monitor for hypercalcemia)', 'Serum alkaline phosphatase and intact parathyroid hormone (iPTH)', 'DEXA bone mineral density scans at 12 to 24 months'];
     contraindications = ['Documented hypercalcemia (serum calcium >10.5 mg/dL)', 'Hypervitaminosis D', 'Severe active calcium-containing nephrolithiasis / renal calculi'];
   }
-  // 13. Other Antibiotics & Specialty Formulations
+  // 19. Ophthalmic & ENT Formulations
+  else if (cat.includes('ophthalmic') || form.includes('Ophthalmic')) {
+    indications = [
+      'Targeted ocular and ENT therapy for anterior segment inflammation, dry eye syndrome, allergic conjunctivitis, or glaucoma management',
+      'Peri-operative ophthalmic infection prophylaxis and post-cataract recovery',
+      'Relief of ocular surface irritation, tear film instability, and bacterial conjunctivitis or otitis externa',
+    ];
+    therapeuticClass = ['Ophthalmic & ENT Specialty Formulation', 'Sterile Topical Ocular / Otic Solution'];
+    routeOfAdministration = 'Sterile Ophthalmic / Otic Topical Instillation (Eye / Ear Drops or Gel)';
+    storageConditions = 'Store below 25°C in a cool, dark place. Do not freeze. Discard within 30 days of opening the sterile dropper vial.';
+    regulatorySchedule = 'Schedule H Sterile Ophthalmic Formulation · CDSCO Regulated';
+    clinicalHighlights = [
+      'Manufactured under aseptic ophthalmic clean-room standards with validated sterility and isotonicity testing',
+      'Supplied in tamper-evident sterile dropper bottles / tubes with authentic manufacturer Certificate of Analysis (CoA)',
+      'Distributed exclusively to licensed eye hospitals, clinics, and institutional pharmacies under Wholesale-819-A',
+    ];
+    targetDepartments = ['Ophthalmology', 'ENT & Otology', 'Eye Hospitals', 'Outpatient Specialty Clinics'];
+    pharmacology = {
+      mechanismOfAction:
+        'Delivers localized therapeutic concentration directly to ocular or otic tissues, minimizing systemic absorption while achieving rapid symptom relief, intraocular pressure modulation, tear-film stabilization, or targeted antimicrobial/anti-inflammatory action.',
+      pharmacodynamics:
+        'Rapid local onset within ocular surface, conjunctival sac, or anterior chamber with minimal systemic hemodynamic impact.',
+      pharmacokinetics: {
+        halfLife: 'Localized ocular/otic residence time tailored by vehicle viscosity',
+        proteinBinding: 'Minimal systemic exposure at standard topical doses',
+        metabolism: 'Local esterase / tissue clearance and nasolacrimal drainage',
+        elimination: 'Nasolacrimal clearance; minimal systemic renal excretion',
+      },
+      targetSpectrumOrReceptors: ['Anterior Ocular Segment & Tear Film', 'Conjunctival & Corneal Epithelium', 'Intraocular Pressure Pathways / Ocular Microflora'],
+    };
+    dosingGuidelines = [
+      {
+        title: 'Standard Ophthalmic / Otic Instillation',
+        detail: 'Instill 1 to 2 drops into the affected eye(s) or ear(s) as prescribed by the treating ophthalmologist or ENT specialist.',
+        badge: 'Ophthalmic / ENT Protocol',
+      },
+    ];
+    renalHepaticAdjustment = 'Systemic absorption is minimal; no routine renal or hepatic dose adjustment required unless otherwise specified.';
+    monitoringParameters = ['Slit-lamp biomicroscopy and ocular surface assessment', 'Intraocular pressure (IOP) monitoring for steroid or antiglaucoma drops', 'Visual acuity and corneal epithelial integrity'];
+    contraindications = ['Known hypersensitivity to active pharmaceutical ingredient or preservatives (e.g., benzalkonium chloride)', 'Soft contact lens wear during instillation of preserved eye drops'];
+  }
+  // 20. Diabetes & Endocrinology
+  else if (cat.includes('diabetes') || cat.includes('endocrinology')) {
+    indications = [
+      'Glycemic control in adult patients with Type 2 Diabetes Mellitus as monotherapy or combination therapy alongside diet and exercise',
+      'Reduction of HbA1c, fasting plasma glucose (FPG), and post-prandial glycemic excursions',
+      'Cardiorenal risk mitigation and endocrine stabilization in chronic metabolic disorders',
+    ];
+    therapeuticClass = ['Antidiabetic / Glycemic Control Agent', 'Endocrine & Metabolic Specialty Line'];
+    routeOfAdministration = form.includes('Injectables') ? 'Subcutaneous Injection (SC)' : 'Oral Administration (PO) with meals';
+    storageConditions = form.includes('Injectables')
+      ? 'Store at 2°C–8°C (Cold-Chain) prior to first use. Do not freeze. Protect from light.'
+      : 'Store below 25°C in moisture-resistant blister packaging. Protect from light and humidity.';
+    regulatorySchedule = 'Schedule H Prescription Formulation · CDSCO Registered';
+    clinicalHighlights = [
+      'Formulated for predictable 24-hour glycemic coverage with optimized release kinetics (IR / SR / ER)',
+      'Direct manufacturer batch traceability with authentic Certificate of Analysis (CoA) and GST invoice',
+      'Cold-chain validated at 2°C–8°C where applicable for biologic and peptide antidiabetic injectables',
+    ];
+    targetDepartments = ['Endocrinology & Diabetology', 'Internal Medicine', 'Outpatient Chronic Care', 'Hospital Pharmacy'];
+    pharmacology = {
+      mechanismOfAction:
+        'Modulates glucose homeostasis via targeted pancreatic insulin sensitization, hepatic gluconeogenesis suppression, DPP-4 / SGLT-2 pathway inhibition, or direct insulin/incretin receptor agonism according to the active molecule.',
+      pharmacodynamics:
+        'Produces sustained reductions in fasting and post-prandial blood glucose and HbA1c over 12–24 weeks of continuous therapy.',
+      pharmacokinetics: {
+        halfLife: 'Formulation-specific once- or twice-daily glycemic duration',
+        proteinBinding: 'Molecule-specific plasma protein binding profile',
+        metabolism: 'Hepatic biotransformation or minimal metabolic conversion',
+        elimination: 'Renal and/or biliary clearance depending on active compound',
+      },
+      targetSpectrumOrReceptors: ['Pancreatic Beta-Cell Pathways', 'Hepatic Glucose Output & Insulin Sensitivity', 'Renal SGLT-2 / Incretin Axis'],
+    };
+    dosingGuidelines = [
+      {
+        title: 'Individualized Glycemic Titration',
+        detail: 'Initiate at the lowest effective therapeutic dose and titrate based on self-monitored blood glucose (SMBG) and quarterly HbA1c targets.',
+        badge: 'ADA / RSSDI Guideline',
+      },
+    ];
+    renalHepaticAdjustment = 'Evaluate baseline eGFR prior to initiation and periodically thereafter; adjust or withhold specific oral hypoglycemics if eGFR <30–45 mL/min/1.73m².';
+    monitoringParameters = ['Quarterly HbA1c and fasting/post-prandial blood glucose', 'Baseline and periodic renal function (eGFR, serum creatinine)', 'Signs and symptoms of hypoglycemia and hydration status'];
+    contraindications = ['Type 1 Diabetes Mellitus or diabetic ketoacidosis (for non-insulin oral agents)', 'Severe renal impairment or metabolic acidosis where contraindicated for the active ingredient'];
+  }
+  // 21. Respiratory & Allergy
+  else if (cat.includes('respiratory') || cat.includes('allergy')) {
+    indications = [
+      'Management of seasonal and perennial allergic rhinitis, chronic urticaria, and histamine-mediated pruritus',
+      'Prophylaxis and symptom relief in bronchial asthma, COPD, bronchospasm, and productive or dry cough',
+      'Airway mucociliary clearance and anti-inflammatory respiratory tract support',
+    ];
+    therapeuticClass = ['Respiratory & Anti-Allergic Formulation', 'Bronchodilator / Antihistamine / Mucolytic'];
+    routeOfAdministration = form.includes('Respules')
+      ? 'Inhalation via Nebulizer / Metered Nasal Spray'
+      : form.includes('Oral Liquids')
+      ? 'Oral Liquid Suspension / Syrup (PO)'
+      : 'Oral Tablet / Capsule (PO)';
+    storageConditions = 'Store below 25°C in a dry place. Protect respules, syrups, and sprays from heat and direct sunlight.';
+    regulatorySchedule = 'Schedule H Prescription Formulation · CDSCO Registered';
+    clinicalHighlights = [
+      'Second-generation selective receptor targeting minimizes sedation while maintaining 24-hour anti-allergic and bronchodilatory coverage',
+      'Sterile single-dose respules and precision metered-dose sprays ensure consistent airway delivery',
+      'Authentic manufacturer sourcing with full batch release documentation',
+    ];
+    targetDepartments = ['Pulmonology', 'ENT', 'General Medicine', 'Pediatrics', 'Allergy & Immunology'];
+    pharmacology = {
+      mechanismOfAction:
+        'Selectively antagonizes peripheral H1 histamine or cysteinyl leukotriene (CysLT1) receptors, relaxes bronchial smooth muscle via beta-2 adrenergic or antimuscarinic pathways, or reduces mucus viscosity via mucolytic sulfhydryl cleavage.',
+      pharmacodynamics:
+        'Rapid relief of nasal congestion, rhinorrhea, bronchoconstriction, and airway hyperresponsiveness.',
+      pharmacokinetics: {
+        halfLife: 'Formulation-specific duration supporting once- or twice-daily dosing',
+        proteinBinding: 'Standard plasma protein binding for systemic formulations',
+        metabolism: 'Hepatic CYP-mediated or minimal systemic metabolism',
+        elimination: 'Renal and fecal excretion',
+      },
+      targetSpectrumOrReceptors: ['Peripheral H1 Histamine Receptors', 'Leukotriene CysLT1 Receptors', 'Bronchial Smooth Muscle & Airway Mucosa'],
+    };
+    dosingGuidelines = [
+      {
+        title: 'Standard Adult / Pediatric Respiratory Regimen',
+        detail: 'Administer orally or via nebulization/spray according to age, body weight, and clinical severity as directed by the physician.',
+        badge: 'GINA / Pulmonology Standard',
+      },
+    ];
+    renalHepaticAdjustment = 'Adjust dosing frequency in moderate-to-severe renal impairment for renally cleared antihistamines (e.g., levocetirizine, cetirizine).';
+    monitoringParameters = ['Peak expiratory flow rate (PEFR) and symptom control score in asthma/COPD', 'Heart rate and serum potassium with high-dose beta-2 agonists', 'Sedation or CNS reactivity in sensitive patients'];
+    contraindications = ['Known hypersensitivity to the active agent or formulation excipients', 'Severe uncontrolled tachyarrhythmias (for sympathomimetic bronchodilators)'];
+  }
+  // 22. Cardiovascular & Renal (Antihypertensives, Statins, Antiplatelets, Diuretics)
+  else if (cat.includes('cardiovascular') || cat.includes('renal')) {
+    indications = [
+      'Management of essential hypertension and reduction of cardiovascular morbidity, stroke, and myocardial infarction risk',
+      'Dyslipidemia and hypercholesterolemia management for primary and secondary atherosclerotic cardiovascular disease prevention',
+      'Chronic heart failure, angina prophylaxis, antiplatelet protection, and nephroprotective blood pressure control',
+    ];
+    therapeuticClass = ['Cardiovascular & Renal Therapeutic', 'Antihypertensive / Lipid-Lowering / Vasoprotective Line'];
+    routeOfAdministration = form.includes('Injectables') ? 'Intravenous Injection / Infusion (IV)' : 'Oral Administration (PO)';
+    storageConditions = 'Store below 25°C in moisture-barrier blister packs. Protect from light and humidity.';
+    regulatorySchedule = 'Schedule H Prescription Formulation · CDSCO Registered';
+    clinicalHighlights = [
+      'Provides smooth 24-hour hemodynamic, lipid, or antiplatelet control with proven institutional bioequivalence',
+      'Manufactured under WHO-GMP facilities with validated dissolution profiles and batch CoAs',
+      'Available in fixed-dose combinations to improve long-term patient adherence in chronic cardiac care',
+    ];
+    targetDepartments = ['Cardiology', 'Nephrology', 'Internal Medicine', 'Cardiac ICU (CCU)'];
+    pharmacology = {
+      mechanismOfAction:
+        'Acts via targeted blockade of angiotensin II (AT1) receptors, calcium channels, beta-adrenergic receptors, HMG-CoA reductase, platelet aggregation pathways, or renal tubular sodium reabsorption depending on the active composition.',
+      pharmacodynamics:
+        'Produces sustained reduction in systemic vascular resistance, LDL cholesterol, platelet reactivity, or fluid overload.',
+      pharmacokinetics: {
+        halfLife: 'Extended terminal half-life supporting once-daily chronic administration',
+        proteinBinding: 'High plasma protein binding (>90% for most ARBs, CCBs, and statins)',
+        metabolism: 'Hepatic metabolism or unchanged biliary/renal excretion',
+        elimination: 'Biliary/fecal and renal elimination pathways',
+      },
+      targetSpectrumOrReceptors: ['Renin-Angiotensin-Aldosterone System (RAAS)', 'Vascular Smooth Muscle & Myocardium', 'Hepatic HMG-CoA Reductase / Platelet P2Y12'],
+    };
+    dosingGuidelines = [
+      {
+        title: 'Chronic Cardiovascular Maintenance',
+        detail: 'Administer once daily at the same time each day; titrate every 2 to 4 weeks based on seated blood pressure or lipid panel response.',
+        badge: 'ACC / AHA / ESC Guideline',
+      },
+    ];
+    renalHepaticAdjustment = 'Monitor serum creatinine, eGFR, and serum potassium closely when initiating RAAS blockers or diuretics; evaluate baseline LFTs for statins.';
+    monitoringParameters = ['Seated and standing blood pressure and resting heart rate', 'Serum electrolytes (potassium, sodium) and renal function panel', 'Fasting lipid profile and liver transaminases (for statins)'];
+    contraindications = ['Pregnancy (strictly contraindicated for ARBs, ACE inhibitors, and statins)', 'Known hypersensitivity, severe hypotension, or active hepatic disease where applicable'];
+  }
+  // 23. Analgesics, Antipyretics & Anti-Inflammatory
+  else if (cat.includes('analgesic') || cat.includes('anti-inflammatory')) {
+    indications = [
+      'Symptomatic relief of acute and chronic musculoskeletal pain, osteoarthritis, rheumatoid arthritis, and ankylosing spondylitis',
+      'Post-operative analgesia, trauma-associated edema, dental pain, and febrile illness management',
+      'Reduction of local and systemic inflammation and acute soft-tissue swelling',
+    ];
+    therapeuticClass = ['Analgesic, Antipyretic & Anti-Inflammatory', 'NSAID / Proteolytic Enzyme / Central Analgesic'];
+    routeOfAdministration = form.includes('Injectables')
+      ? 'Intramuscular (IM) or Slow Intravenous Infusion (IV)'
+      : form.includes('Topical')
+      ? 'Topical Cutaneous Application'
+      : 'Oral Administration (PO) after food';
+    storageConditions = 'Store below 25°C in a dry place protected from light and moisture.';
+    regulatorySchedule = 'Schedule H Prescription Formulation · CDSCO Registered';
+    clinicalHighlights = [
+      'Rapid onset of analgesic and antipyretic relief with institutional-grade pharmaceutical purity',
+      'Available in oral, parenteral, and enzyme-synergistic formulations for surgical, orthopedic, and trauma wards',
+      'Full batch traceability and Certificate of Analysis (CoA) with every wholesale dispatch',
+    ];
+    targetDepartments = ['Orthopedics', 'General Surgery', 'Emergency & Trauma', 'Rheumatology', 'General Medicine'];
+    pharmacology = {
+      mechanismOfAction:
+        'Inhibits cyclooxygenase (COX-1 / COX-2) enzymes to suppress prostaglandin synthesis at peripheral injury sites and central thermoregulatory/nociceptive pathways, reducing pain signaling, pyrexia, and inflammatory edema.',
+      pharmacodynamics:
+        'Provides predictable analgesic and antipyretic relief within 30–60 minutes of oral dosing or 15–30 minutes of parenteral administration.',
+      pharmacokinetics: {
+        halfLife: 'Formulation-specific half-life supporting 6- to 12-hour dosing intervals',
+        proteinBinding: 'High albumin binding (>95% for most NSAIDs; <25% for paracetamol)',
+        metabolism: 'Hepatic glucuronidation, sulfation, and CYP oxidation',
+        elimination: 'Predominantly renal excretion of conjugated metabolites',
+      },
+      targetSpectrumOrReceptors: ['Cyclooxygenase Isoenzymes (COX-1 / COX-2)', 'Central Nociceptive & Thermoregulatory Pathways', 'Inflammatory Prostaglandin Cascade'],
+    };
+    dosingGuidelines = [
+      {
+        title: 'Lowest Effective Dose Protocol',
+        detail: 'Use the lowest effective dose for the shortest duration consistent with individual patient pain and fever management goals.',
+        badge: 'Institutional Analgesia Standard',
+      },
+    ];
+    renalHepaticAdjustment = 'Avoid or use extreme caution with NSAIDs in moderate-to-severe renal impairment (eGFR <60 mL/min) and reduce total daily paracetamol dose in chronic liver disease.';
+    monitoringParameters = ['Pain intensity score (VAS/NRS) and body temperature curve', 'Renal function (serum creatinine) and blood pressure during prolonged NSAID use', 'Signs of gastrointestinal irritation or hepatic transaminase elevation'];
+    contraindications = ['Active peptic ulcer disease or gastrointestinal bleeding (NSAIDs)', 'Severe hepatic failure or hypersensitivity to salicylates/NSAIDs', 'Late third-trimester pregnancy (NSAIDs)'];
+  }
+  // 24. Neurology, Psychiatry & CNS
+  else if (cat.includes('neurology') || cat.includes('cns')) {
+    indications = [
+      'Management of neuropathic pain, peripheral neuropathy, diabetic neuropathy, and post-herpetic neuralgia',
+      'Seizure prophylaxis, migraine management, vertigo control, or neuropsychiatric stabilization as indicated by active molecule',
+      'Adjunctive cognitive, mood, and central nervous system supportive therapy',
+    ];
+    therapeuticClass = ['Neurology & Central Nervous System Therapeutic', 'Neuropathic / Antiepileptic / CNS Modulator'];
+    routeOfAdministration = form.includes('Injectables') ? 'Intravenous / Intramuscular Administration' : 'Oral Administration (PO)';
+    storageConditions = 'Store below 25°C in original moisture-resistant packaging protected from light.';
+    regulatorySchedule = 'Schedule H / H1 Prescription CNS Formulation · CDSCO Regulated';
+    clinicalHighlights = [
+      'Formulated for consistent blood-brain barrier penetration and stable steady-state plasma concentrations',
+      'Manufactured under WHO-GMP validated processes with full institutional batch traceability',
+      'Strict adherence to regulatory storage and licensed B2B pharmacy handover protocols',
+    ];
+    targetDepartments = ['Neurology', 'Psychiatry', 'Pain Management Clinic', 'Internal Medicine'];
+    pharmacology = {
+      mechanismOfAction:
+        'Modulates neuronal excitability and synaptic neurotransmission via voltage-gated calcium/sodium channels, GABAergic/serotonergic receptors, or myelin-restorative neuro-metabolic cofactors.',
+      pharmacodynamics:
+        'Reduces ectopic neuronal firing, neuropathic allodynia, seizure frequency, or vestibular/affective symptom burden.',
+      pharmacokinetics: {
+        halfLife: 'Molecule-specific CNS steady-state pharmacokinetics',
+        proteinBinding: 'Variable depending on active CNS agent',
+        metabolism: 'Hepatic or negligible metabolic conversion (e.g., pregabalin/levetiracetam)',
+        elimination: 'Renal excretion of unchanged drug or hepatic metabolites',
+      },
+      targetSpectrumOrReceptors: ['Voltage-Gated Calcium Channel Alpha-2-Delta Subunits', 'Central GABA / Monoamine Synapses', 'Peripheral & Central Myelin Pathways'],
+    };
+    dosingGuidelines = [
+      {
+        title: 'Gradual CNS Titration Protocol',
+        detail: 'Initiate at a low starting dose (often at bedtime) and titrate gradually over 1 to 2 weeks to minimize somnolence or dizziness; avoid abrupt discontinuation.',
+        badge: 'Neurology Guideline',
+      },
+    ];
+    renalHepaticAdjustment = 'Renally excreted neuropathic and antiepileptic agents require dose reduction proportional to creatinine clearance.';
+    monitoringParameters = ['Symptom severity score (neuropathic pain / seizure diary / vertigo scale)', 'CNS tolerability (sedation, dizziness, ataxia, mood changes)', 'Baseline renal and hepatic function panels'];
+    contraindications = ['Known hypersensitivity to active pharmaceutical ingredient', 'Abrupt withdrawal without tapering in antiepileptic or sedative-anxiolytic regimens'];
+  }
+  // 25. Oncology & Specialty Biologics
+  else if (cat.includes('oncology')) {
+    indications = [
+      'Targeted antineoplastic, cytotoxic, immunomodulatory, or biologic therapy in hematologic malignancies and solid tumors',
+      'Specialized hospital oncology protocols and adjuvant immunomodulation as directed by medical oncology boards',
+    ];
+    therapeuticClass = ['Oncology & Specialty Therapeutic', 'Targeted Antineoplastic / Biologic / Immunomodulator'];
+    routeOfAdministration = form.includes('Injectables') ? 'Supervised Intravenous Infusion / Subcutaneous Injection (Oncology Day Care)' : 'Oral Targeted Oncology Administration (PO)';
+    storageConditions = form.includes('Injectables')
+      ? 'Store at 2°C–8°C (Active Cold-Chain) or per manufacturer vial label. Protect from light. Do not freeze.'
+      : 'Store below 25°C in original blister/bottle. Handle with appropriate cytotoxic safety precautions.';
+    regulatorySchedule = 'Schedule H High-Alert Oncology Formulation · Restricted Institutional Supply';
+    clinicalHighlights = [
+      'Direct authorized sourcing from premier specialty oncology manufacturers with unbroken 2°C–8°C cold-chain telemetry where required',
+      'Every unit verified with batch Certificate of Analysis (CoA), temperature log, and GST invoice',
+      'Supplied strictly to licensed oncology centers, tertiary hospitals, and authorized specialty pharmacies',
+    ];
+    targetDepartments = ['Medical Oncology', 'Hemato-Oncology', 'Day-Care Chemotherapy Unit', 'Tertiary Hospital Pharmacy'];
+    pharmacology = {
+      mechanismOfAction:
+        'Exerts targeted antineoplastic activity via tyrosine kinase inhibition, anti-VEGF monoclonal antibody blockade, platinum DNA cross-linking, immunomodulatory cereblon binding, or JAK-STAT pathway modulation.',
+      pharmacodynamics:
+        'Inhibits malignant cell proliferation, tumor angiogenesis, or aberrant immune signaling cascades.',
+      pharmacokinetics: {
+        halfLife: 'Agent-specific oncology pharmacokinetics (hours for TKIs to ~20 days for monoclonal antibodies)',
+        proteinBinding: 'High plasma binding for oral kinase inhibitors; FcRn-mediated recycling for mAbs',
+        metabolism: 'Hepatic CYP3A4 (oral TKIs) or reticuloendothelial proteolytic catabolism (mAbs)',
+        elimination: 'Biliary/fecal or renal excretion per specific antineoplastic agent',
+      },
+      targetSpectrumOrReceptors: ['Tumor Tyrosine Kinases (HER2 / VEGFR / JAK)', 'Vascular Endothelial Growth Factor (VEGF)', 'Malignant Cell DNA & Immune Microenvironment'],
+    };
+    dosingGuidelines = [
+      {
+        title: 'Board-Directed Oncology Regimen',
+        detail: 'Administer strictly under the supervision of a qualified medical oncologist according to BSA, AUC (Calvert formula), or fixed-cycle oral schedules.',
+        badge: 'NCCN / ESMO Standard',
+      },
+    ];
+    renalHepaticAdjustment = 'Mandatory pre-cycle organ function verification (CBC, ANC, platelets, serum creatinine/GFR, bilirubin, ALT/AST) with protocol-driven dose holds or reductions.';
+    monitoringParameters = ['Complete blood count with differential (ANC and platelet nadir) prior to every cycle', 'Comprehensive metabolic panel (renal and hepatic function)', 'Blood pressure, proteinuria, LVEF, or thromboembolic screening per agent profile'];
+    contraindications = ['Pregnancy and lactation (strict teratogenicity precautions required)', 'Severe bone marrow suppression or known hypersensitivity to active agent'];
+  }
+  // 26. Dermatology & Topical Therapeutics
+  else if (cat.includes('dermatology') || cat.includes('topical')) {
+    indications = [
+      'Topical treatment of localized bacterial skin infections, impetigo, secondary infected dermatoses, and superficial wound prophylaxis',
+      'Management of cutaneous fungal infections, eczema, inflammatory dermatitis, acne, or localized musculoskeletal discomfort',
+    ];
+    therapeuticClass = ['Dermatological & Topical Formulation', 'Cutaneous Antimicrobial / Antifungal / Anti-Inflammatory'];
+    routeOfAdministration = 'External Topical Cutaneous Application Only (Avoid ocular and mucosal contact)';
+    storageConditions = 'Store below 25°C in a cool, dry place. Keep tube tightly capped and do not freeze.';
+    regulatorySchedule = 'Schedule H Topical Formulation · CDSCO Registered';
+    clinicalHighlights = [
+      'Optimized dermatological base ensures localized epidermal penetration with minimal systemic exposure',
+      'Manufactured in WHO-GMP compliant topical production lines with verified microbiological stability',
+      'Supplied with full batch traceability for hospital dermatology, burn units, and retail pharmacies',
+    ];
+    targetDepartments = ['Dermatology', 'General Surgery & Wound Care', 'General Medicine', 'Hospital Pharmacy'];
+    pharmacology = {
+      mechanismOfAction:
+        'Acts locally within the epidermis and dermis to inhibit cutaneous bacterial protein synthesis, disrupt fungal cell membranes, suppress localized inflammatory mediators, or soothe local nociceptors.',
+      pharmacodynamics:
+        'Rapid localized reduction in erythema, pruritus, microbial colonization, or cutaneous discomfort.',
+      pharmacokinetics: {
+        halfLife: 'Localized epidermal retention; negligible systemic bioavailability on intact skin',
+        proteinBinding: 'Minimal systemic exposure',
+        metabolism: 'Local cutaneous metabolism',
+        elimination: 'Shedding via stratum corneum turnover',
+      },
+      targetSpectrumOrReceptors: ['Epidermal & Dermal Tissue', 'Cutaneous Pathogens (S. aureus, Dermatophytes)', 'Local Inflammatory Mediators'],
+    };
+    dosingGuidelines = [
+      {
+        title: 'Standard Cutaneous Application',
+        detail: 'Apply a thin layer to the clean, dry affected area 1 to 3 times daily as directed by the dermatologist or physician.',
+        badge: 'Dermatology Standard',
+      },
+    ];
+    renalHepaticAdjustment = 'Minimal systemic absorption; avoid prolonged application over extensive abraded or burned skin surfaces in severe renal/hepatic impairment.';
+    monitoringParameters = ['Clinical resolution of erythema, scaling, or infection within 7 to 14 days', 'Screening for localized contact dermatitis or skin atrophy with topical corticosteroids'];
+    contraindications = ['Known hypersensitivity to topical active ingredient or base excipients', 'Ophthalmic or internal mucosal application'];
+  }
+  // 27. Gastroenterology & Antiemetic Formulations (non-PPI fallback)
+  else if (cat.includes('gastroenterology')) {
+    indications = [
+      'Management of acid-peptic disorders, GERD, functional dyspepsia, and gastrointestinal motility disturbances',
+      'Prevention and treatment of nausea, vomiting, hepatic dysfunction, abdominal colic, or acute diarrheal illness',
+    ];
+    therapeuticClass = ['Gastroenterology & Hepatobiliary Formulation', 'GI Mucosal / Antiemetic / Prokinetic Agent'];
+    routeOfAdministration = form.includes('Injectables')
+      ? 'Intravenous / Intramuscular Injection'
+      : form.includes('Oral Liquids')
+      ? 'Oral Suspension / Liquid (PO)'
+      : 'Oral Administration (PO)';
+    storageConditions = 'Store below 25°C protected from light and moisture.';
+    regulatorySchedule = 'Schedule H Prescription Formulation · CDSCO Registered';
+    clinicalHighlights = [
+      'Targeted gastrointestinal symptom relief with validated dissolution and bioavailability',
+      'Supplied directly from authorized manufacturers with complete batch CoA documentation',
+    ];
+    targetDepartments = ['Gastroenterology', 'Hepatology', 'General Medicine', 'Emergency Ward'];
+    pharmacology = {
+      mechanismOfAction:
+        'Modulates gastric acid secretion, gastrointestinal smooth muscle tone, 5-HT3/dopamine emetic pathways, bile acid composition, or mucosal cytoprotection according to the active composition.',
+      pharmacodynamics:
+        'Rapid relief of dyspepsia, reflux, nausea, cramping, or hepatobiliary symptom burden.',
+      pharmacokinetics: {
+        halfLife: 'Formulation-specific gastrointestinal pharmacokinetics',
+        proteinBinding: 'Standard plasma protein binding',
+        metabolism: 'Hepatic or localized intraluminal action',
+        elimination: 'Renal and biliary/fecal excretion',
+      },
+      targetSpectrumOrReceptors: ['Gastric Parietal & Mucosal Cells', 'Enteric Nervous System / Chemoreceptor Trigger Zone', 'Hepatobiliary Ductal System'],
+    };
+    dosingGuidelines = [
+      {
+        title: 'Standard GI Therapeutic Regimen',
+        detail: 'Administer orally (typically 30 minutes prior to meals for acid-suppressants/prokinetics) or parenterally per clinical protocol.',
+        badge: 'Gastroenterology Standard',
+      },
+    ];
+    renalHepaticAdjustment = 'Evaluate hepatic function for hepatically cleared GI agents and monitor electrolytes in severe vomiting or diarrhea.';
+    monitoringParameters = ['Symptom resolution (heartburn, nausea, abdominal pain)', 'Hydration status and serum electrolytes in acute GI loss', 'Liver function tests for hepatobiliary therapies'];
+    contraindications = ['Known hypersensitivity to active agent', 'Mechanical gastrointestinal obstruction or perforation (for prokinetics)'];
+  }
+  // 28. Other Antibiotics & Specialty Formulations
   else {
     indications = [
       'Empirical and culture-directed therapy for moderate to severe bacterial infections in hospitalized patients',
