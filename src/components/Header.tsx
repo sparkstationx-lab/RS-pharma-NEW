@@ -29,16 +29,35 @@ const NAV_ITEMS: NavItemDef[] = [
 export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal, onOpenMeetingModal }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
   const navigate = useNavigate();
   const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 15);
+      const currentScrollY = window.scrollY;
+      setIsScrolled(currentScrollY > 15);
+
+      if (mobileMenuOpen) {
+        setIsVisible(true);
+        setLastScrollY(currentScrollY);
+        return;
+      }
+
+      if (currentScrollY > lastScrollY && currentScrollY > 60) {
+        // Scrolling down on mobile
+        setIsVisible(false);
+      } else if (currentScrollY < lastScrollY || currentScrollY <= 10) {
+        // Scrolling up or at top
+        setIsVisible(true);
+      }
+      setLastScrollY(currentScrollY);
     };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [lastScrollY, mobileMenuOpen]);
 
   const isItemActive = (path: string) => {
     if (path === '/') {
@@ -56,7 +75,9 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQuoteModal, onOpenMeetingM
   return (
     <header
       id="site-header"
-      className="sticky top-2 sm:top-4 z-50 w-full max-w-[1280px] mx-auto px-3 sm:px-6 my-2 sm:my-3 transition-all duration-300"
+      className={`sticky top-2 sm:top-4 z-50 w-full max-w-[1280px] mx-auto px-3 sm:px-6 my-2 sm:my-3 transition-transform duration-300 transform ${
+        isVisible ? 'translate-y-0' : '-translate-y-28 lg:translate-y-0'
+      }`}
     >
       <div
         className={`bg-[#FBFAF6]/92 backdrop-blur-md border transition-all duration-300 rounded-2xl ${
